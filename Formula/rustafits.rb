@@ -1,8 +1,8 @@
 class Rustafits < Formula
-  desc "High-performance FITS/XISF to JPEG converter with auto-stretch"
+  desc "Turn FITS and XISF astronomical images into JPEG or PNG and measure their stars"
   homepage "https://github.com/eg013ra1n/rustafits"
-  url "https://github.com/eg013ra1n/rustafits/archive/v1.10.0.tar.gz"
-  sha256 "a819813a418ef213ca2543c5c05e79d7d2fb909e778f8a076fa5fa0d8a2cfcbd"
+  url "https://github.com/eg013ra1n/rustafits/archive/v2.0.0.tar.gz"
+  sha256 "b74d0e3ca3602dd845cdf1734e66033b6d32ded9fc203ab3f725bae38f863b64"
   license "Apache-2.0"
 
   depends_on "rust" => :build
@@ -12,6 +12,6 @@ class Rustafits < Formula
   end
 
   test do
-    assert_match "FITS/XISF to JPEG Converter", shell_output("#{bin}/rustafits --help", 1)
+    assert_match version.to_s, shell_output("#{bin}/rustafits --version")
   end
 end
